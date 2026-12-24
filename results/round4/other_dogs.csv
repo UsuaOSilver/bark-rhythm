@@ -1,0 +1,4 @@
+test,mean,low,high,p,hit_disturbance,hit_play
+"first 10 dogs, held out, same settings",0.7046,0.5721,0.837,,,
+"other dogs, gaps alone (main)",0.4671,0.4415,0.4934,0.996,0.6455,0.2887
+"other dogs, least surprised",0.4669,0.4425,0.4907,0.9962,0.6895,0.2444

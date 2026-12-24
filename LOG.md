@@ -189,3 +189,59 @@ Ten dogs is a pilot, not proof.
 **Prediction (2026-12-24 13:14 PST, before running).** Part 1: the score falls to 0.45 or lower at 0.5 s, because part of round 2 came from the editor's cuts. Part 2: near a coin flip, between 0.45 and 0.55, for the main test.
 
 **Proved wrong if.** Part 1 stays above 0.45. Part 2 lands outside 0.45 to 0.55.
+
+**Test.** `src/other_dogs.py` and `src/round4.py`. Tables in `results/round4/`.
+
+Part 1, fair cut, first 10 dogs, three situations, chance 0.333:
+
+| Silence limit | Recordings | Mean over dogs | 95% interval | p |
+|---|---|---|---|---|
+| 0.5 s (main) | 144 | 0.484 | 0.321 to 0.647 | 0.0008 |
+| 1.0 s | 149 | 0.548 | 0.368 to 0.729 | 0.0002 |
+| 2.0 s | 154 | 0.573 | 0.397 to 0.749 | 0.0002 |
+
+At 0.5 s, each held-out dog: Rudy 0.833, Mac 0.790, Roodie 0.722, Siggy 0.508, Zoe 0.500, Farley 0.352, Freid 0.348, Keri 0.333, Luke 0.250, Louie 0.200.
+
+Part 2, play or disturbance, chance 0.50:
+
+| Test | Clips | Score | 95% interval | p |
+|---|---|---|---|---|
+| First 10 dogs, held out, same settings | 190 | 0.705 | 0.572 to 0.837 | |
+| Other dogs, gaps alone (main) | 1964 | 0.467 | 0.442 to 0.493 | 0.996 |
+| Other dogs, least surprised | 1964 | 0.467 | 0.443 to 0.491 | 0.996 |
+
+The first row is a mean over dogs with an interval over dogs. The other two are over clips, so their intervals are too narrow.
+
+Typical gap inside a clip (automatic counter, 0.5 s limit): first 10 dogs, disturbance 0.15 s and play 0.33 s. Other dogs, disturbance 0.19 s and play 0.17 s.
+
+**Prediction check.** Part 1 wrong: the score stayed above 0.45 (0.484). Part 2 right: 0.467 is inside 0.45 to 0.55.
+
+**What failed.**
+
+- The pattern did not move to other dogs. On the first 10 dogs, play gaps are about twice as long as disturbance gaps. On the other dogs they are about the same.
+- The score on other dogs is a little below a coin flip. The model said disturbance too often: hit rate 0.65 for disturbance and 0.29 for play.
+- A real balanced accuracy for each of the other dogs was not possible: only 6 named dogs had both situations, 5 of them with a single disturbance clip.
+- Things that differ between the two datasets, and that this test cannot pull apart: the dogs and breeds, what counts as "alerting" (a doorbell visit against any sound in an online video), the audio cleaning, and labels first made by a vision model.
+- In Part 1 the interval over dogs reaches down past chance, and 3 of 10 dogs do most of the work.
+
+**Next question.** Is it the dogs or the labels? It needs dogs filmed in the same situations as the first study (doorbell, alone, play), uncut, with dog names. The Mescalina and EmoDog teams have such recordings and would have to be asked.
+
+Ten dogs is a pilot, not proof.
+
+## Every version tried
+
+| Round | Version | Score | Chance | Named as main test in advance |
+|---|---|---|---|---|
+| 2 | Gaps alone | 0.514 | 0.333 | yes |
+| 2 | Cutting only (warning) | 0.608 | 0.333 | no |
+| 2 | Play or disturbance | 0.701 | 0.500 | no |
+| 3 | A, gaps plus surprisal | 0.474 | 0.333 | yes |
+| 3 | B, least surprised | 0.613 | 0.333 | no |
+| 3 | B0, least surprised, blind to order | 0.575 | 0.333 | no |
+| 4 | Fair cut 0.5 s | 0.484 | 0.333 | yes |
+| 4 | Fair cut 1.0 s | 0.548 | 0.333 | no |
+| 4 | Fair cut 2.0 s | 0.573 | 0.333 | no |
+| 4 | Other dogs, gaps alone | 0.467 | 0.500 | yes |
+| 4 | Other dogs, least surprised | 0.467 | 0.500 | no |
+
+The loop stops here: round 4 is done.
