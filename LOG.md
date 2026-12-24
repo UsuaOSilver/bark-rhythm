@@ -129,3 +129,29 @@ Correction: the round 2 entry first said 171 recordings. The table adds up to 16
 **Prediction (2026-12-24 13:06 PST, before running).** Order adds nothing we can see. A minus round 2 lands between -0.05 and +0.05, and the order shuffle gives p of 0.05 or more for A and for B. Reason: clips are short and long silences were cut, so there is little order left to learn.
 
 **Proved wrong if.** A beats round 2 by more than 0.05, or drops by more than 0.05, or p for order is below 0.05 in A or B.
+
+**Test.** `src/round3.py`. 165 recordings, 3908 gaps, 10 dogs. Tables in `results/round3/`.
+
+| Version | Mean over dogs | 95% interval | Same with order shuffled | p for order |
+|---|---|---|---|---|
+| Round 2, gaps alone | 0.514 | 0.366 to 0.662 | | |
+| A, gaps plus surprisal (main test) | 0.474 | 0.388 to 0.560 | 0.436 | 0.005 |
+| B, least surprised situation | 0.613 | 0.482 to 0.743 | 0.577 | 0.051 |
+| B0, as B but blind to order | 0.575 | 0.422 to 0.728 | 0.575 | |
+| A minus round 2 | -0.040 | -0.117 to 0.037 | | |
+| B minus B0 | 0.038 | -0.032 to 0.107 | | |
+
+Version A, each held-out dog: Roodie 0.644, Mac 0.614, Farley 0.556, Louie 0.533, Rudy 0.500, Siggy 0.458, Keri 0.422, Zoe 0.389, Freid 0.375, Luke 0.250. Chance is 0.333.
+
+**Prediction check.** Half right. Surprisal did not beat the plain gaps (-0.040, inside my limits). But I said the shuffle would show no order effect, and for A it did (p = 0.005). B just missed (p = 0.051).
+
+**What failed.**
+
+- Surprisal made the main model no better, and maybe slightly worse. Two more numbers with only 165 recordings add noise.
+- There is a trace of order: real order beats shuffled order in A. It is small, and it does not help overall.
+- B has the highest score, but A was named as the main test in advance, so B is not promoted. It stays as an idea to test on new data.
+- The cutting problem from round 2 is still open. All results so far come from one team's cuts.
+
+**Next question.** Does any of this hold on other dogs, recorded and cut by other people?
+
+Ten dogs is a pilot, not proof.
