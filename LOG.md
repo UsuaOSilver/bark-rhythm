@@ -79,7 +79,7 @@ Ten dogs is a pilot, not proof.
 
 **Proved wrong if.** The mean is outside 0.45 to 0.55, or p is 0.05 or more, or play against disturbance goes above 0.60.
 
-**Test.** `src/round2.py`. 171 recordings from 10 dogs. Tables in `results/round2/`.
+**Test.** `src/round2.py`. 165 recordings from 10 dogs. Tables in `results/round2/`.
 
 | Test | Mean over dogs | 95% interval | Chance | p |
 |---|---|---|---|---|
@@ -103,3 +103,29 @@ Hit rate by situation: play 0.738, disturbance 0.508, isolation 0.410. Typical g
 **Next question.** The two features ignore order. Does the order of the gaps, measured as surprisal, add anything on new dogs?
 
 Ten dogs is a pilot, not proof.
+
+Correction: the round 2 entry first said 171 recordings. The table adds up to 165. Fixed.
+
+## Round 3, 2026-12-24
+
+**Question.** Does the order of the gaps, measured as surprisal, add anything on dogs the model has never heard?
+
+**Read.** Ravignani and Norton 2017, *Journal of Language Evolution* 2(1), 4-19, https://doi.org/10.1093/jole/lzx002
+
+- Measures like the average and the spread ignore order. Two rhythms can share them and still be different.
+- Shuffling the gaps keeps the average and spread and destroys the order. So a shuffle is the fair test for order.
+
+**Built on.** The variable-order model in groove-surprisal (`ngram.py`). That repo is not changed. Here the symbols are gap sizes instead of drum hits, and there is no bar position.
+
+**One change.** Add surprisal. Everything else stays as in round 2: same marks, same 165 recordings, same hold-out.
+
+- Gaps are sorted into 4 sizes, with limits set on the training dogs. The model looks back 2 gaps at most. Both were fixed in advance. No other values were tried.
+- Version A (the main test): the two round 2 features, plus mean surprisal, plus how many bits the context saves.
+- Version B: one surprisal model per situation, pick the least surprised. B0 is the same but blind to order.
+- All versions are reported, whatever they score.
+- The null: shuffle the gaps inside each clip 1000 times and rerun everything.
+- Checked first on made-up barks. It finds order when only the order differs, loses it after a shuffle, and stays at chance when there is none.
+
+**Prediction (2026-12-24 13:06 PST, before running).** Order adds nothing we can see. A minus round 2 lands between -0.05 and +0.05, and the order shuffle gives p of 0.05 or more for A and for B. Reason: clips are short and long silences were cut, so there is little order left to learn.
+
+**Proved wrong if.** A beats round 2 by more than 0.05, or drops by more than 0.05, or p for order is below 0.05 in A or B.
