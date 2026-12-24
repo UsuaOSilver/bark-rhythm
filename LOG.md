@@ -155,3 +155,37 @@ Version A, each held-out dog: Roodie 0.644, Mac 0.614, Farley 0.556, Louie 0.533
 **Next question.** Does any of this hold on other dogs, recorded and cut by other people?
 
 Ten dogs is a pilot, not proof.
+
+## Round 4, 2026-12-24
+
+**Question.** Does any of this hold on other dogs, recorded and cut by other people? And does round 2 survive when every clip is cut by the same rule?
+
+**Read.** Lekhak, Wang, Dang and Zhu 2025, *Proceedings of the 33rd ACM International Conference on Multimedia*, 13369-13375, https://doi.org/10.1145/3746027.3758298
+
+- DogSpeak: 77,202 bark sequences from 156 dogs, taken from online videos.
+- A sequence ends at a pause longer than 0.5 s. One rule for every clip, whatever the dog was doing.
+- It has dog, sex and breed, but no situations.
+
+**Looking for data with other dogs.**
+
+| Data | Situations | Dog names | Gaps | Use |
+|---|---|---|---|---|
+| DogSpeak | no | yes, 156 | up to about 0.5 s | names only |
+| Barkopedia activity and environment (MIT) | yes, 8 activities | no | up to about 0.5 s, some longer | main test |
+| Dog play pant, zenodo.org/records/23806945 | play only | yes, 17 | whole sessions | not used, one situation cannot be scored |
+| Mescalina and EmoDog (Mexico, Hungary) | yes | yes | yes | no open download found |
+
+- The Barkopedia clips have no dog names, but 953 of 12,980 clips are the same files as in DogSpeak (same SHA-256), so those dogs are known.
+- Only 13 named "alerting" clips hold 3 or more barks. That is too few to score each dog, so I cannot give a real balanced accuracy per dog here. The score is over clips.
+- No model here has heard any of these dogs, because it is trained only on the first 10. So whole dogs are still held out.
+- One dog can give many clips and most dogs are unknown, so the interval and p for this part are too optimistic.
+
+**Matching situations.** "Alerting to sounds" = disturbance. "Playing with human", "with other animals" and "with toy" = play. There is no isolation, so this is a two-way test and chance is 0.50. The activity labels came from a vision model and were then checked by people.
+
+**Part 1, fair cut (one change from round 2).** Cut every clip of the first 10 dogs again at the same silence limit, and use only gaps up to that limit. Main limit 0.5 s, the DogSpeak rule. Limits of 1.0 s and 2.0 s are also reported. Same marks, features, model and hold-out as round 2.
+
+**Part 2, other dogs (one change: the dogs).** Train on play and disturbance clips of the first 10 dogs. Test on the other dogs. The same automatic bark counter is used on both, because there are no hand marks for the new dogs. Same 0.5 s limit on both. The "least surprised" idea from round 3 (version B) is run too, as a second test.
+
+**Prediction (2026-12-24 13:14 PST, before running).** Part 1: the score falls to 0.45 or lower at 0.5 s, because part of round 2 came from the editor's cuts. Part 2: near a coin flip, between 0.45 and 0.55, for the main test.
+
+**Proved wrong if.** Part 1 stays above 0.45. Part 2 lands outside 0.45 to 0.55.

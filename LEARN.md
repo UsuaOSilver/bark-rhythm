@@ -31,3 +31,13 @@ One skill per round, in five plain sentences.
 5. To prove that order matters, we shuffle the gaps and run it again: if the score stays the same, order was not helping.
 
 **Check yourself:** the gaps short, long, short, long and the gaps long, long, short, short have the same average. Which test tells them apart?
+
+## Round 4: testing on someone else's data
+
+1. A result can be true for one dataset and false in the world.
+2. The people who made a dataset leave marks on it, such as how they cut the clips, and a model can learn those marks instead of the dogs.
+3. One check is to remove the mark: here, cut every clip by the same rule and see if the score survives.
+4. A harder check is to train on one dataset and test on another, made by other people with other dogs.
+5. If the score falls to a coin flip on the new data, the honest claim is "it worked here", not "it works".
+
+**Check yourself:** a model scores 0.70 on our dogs and 0.50 on new dogs. What would you write in the paper?
