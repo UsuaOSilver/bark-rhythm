@@ -11,3 +11,13 @@ One skill per round, in five plain sentences.
 5. If an editor cuts out long silences in one situation more than another, the cutting itself becomes a clue, and a model can cheat with it.
 
 **Check yourself:** 61% of the "alone" clips hold one bark. Why is "number of barks in the clip" a dangerous thing to give the model?
+
+## Round 2: holding out whole dogs
+
+1. Every dog has its own way of barking, so a model can learn the dog instead of the situation.
+2. To stop that, we train on nine dogs and test on the tenth, then repeat so each dog gets a turn.
+3. The situations are uneven, so we score each situation separately and average the scores, which is called balanced accuracy.
+4. With three situations, pure guessing scores about 0.33, so only a score clearly above that means anything.
+5. To see what luck looks like, we shuffle the situation labels thousands of times and check how often a shuffled test does as well as the real one.
+
+**Check yourself:** a model is 90% right on dogs it trained on and 33% right on new dogs. What did it learn?

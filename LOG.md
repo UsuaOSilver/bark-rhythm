@@ -51,3 +51,30 @@
 **Next question.** With only the gaps inside clips, can a model tell the situation of a dog it has never heard?
 
 Ten dogs is a pilot, not proof.
+
+## Round 2, 2026-12-24
+
+**Question.** With only the gaps inside clips, can a model tell the situation of a dog it has never heard?
+
+**Read.** Molnár et al. 2008, *Animal Cognition* 11(3), 389-400, https://doi.org/10.1007/s10071-007-0129-9
+
+- 14 Mudi dogs, 6646 barks, six situations. They also held out whole dogs.
+- 43% of barks were put in the right situation, against 18% for guessing. "Alone" (15%) and "play" (6%) were among the worst.
+- They cut the audio into single barks, so the gaps were thrown away. The authors say this removes a cue people use. That is the hole this project looks into.
+
+**Existing work.** No GitHub repo found that tests gaps on this data. The model is a plain linear discriminant, a few lines, so no package was needed.
+
+**One change.** Add a model that sees only gaps.
+
+- Bark times come from the authors' own hand-placed marks, found in the raw archive: 665 of 693 clips, 4579 barks. The paper reports 4672. The other 28 clips had no certain match and are left out.
+- My automatic counter found 85% of the hand marks (within 0.1 s), and 82% of what it found was a real mark. So the hand marks are the safer choice.
+- A gap is the silence from the end of one mark to the start of the next, inside one clip. Touching barks count as a 0.01 s gap.
+- One row per recording (all clips of one take together), with at least 2 gaps.
+- Two features: the typical gap (median of log gap) and how much gaps vary (spread of log gap).
+- Linear discriminant, equal weight per situation, no settings to tune. Each dog is predicted by a model trained on the other nine.
+- Chance is 1/3. The simple baseline always says the commonest situation. A warning baseline sees only how the clips were cut.
+- 5000 shuffles of the labels inside each dog give the p value.
+
+**Prediction (2026-12-24 13:04 PST, before running).** Gaps alone beat chance, but not by much: mean balanced accuracy between 0.45 and 0.55. Most of it comes from isolation. Play against disturbance stays near a coin flip, 0.60 or lower.
+
+**Proved wrong if.** The mean is outside 0.45 to 0.55, or p is 0.05 or more, or play against disturbance goes above 0.60.
