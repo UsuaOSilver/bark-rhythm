@@ -78,3 +78,28 @@ Ten dogs is a pilot, not proof.
 **Prediction (2026-12-24 13:04 PST, before running).** Gaps alone beat chance, but not by much: mean balanced accuracy between 0.45 and 0.55. Most of it comes from isolation. Play against disturbance stays near a coin flip, 0.60 or lower.
 
 **Proved wrong if.** The mean is outside 0.45 to 0.55, or p is 0.05 or more, or play against disturbance goes above 0.60.
+
+**Test.** `src/round2.py`. 171 recordings from 10 dogs. Tables in `results/round2/`.
+
+| Test | Mean over dogs | 95% interval | Chance | p |
+|---|---|---|---|---|
+| Gaps alone | 0.514 | 0.366 to 0.662 | 0.333 | 0.0002 |
+| Always the commonest situation | 0.367 | | 0.333 | |
+| Cutting only (warning) | 0.608 | 0.521 to 0.696 | 0.333 | 0.0002 |
+| Play or disturbance, gaps alone | 0.701 | 0.531 to 0.870 | 0.500 | 0.0002 |
+
+Gaps alone, each held-out dog: Roodie 0.867, Mac 0.681, Siggy 0.583, Keri 0.572, Farley 0.556, Louie 0.533, Rudy 0.500, Zoe 0.389, Freid 0.375, Luke 0.083.
+
+Hit rate by situation: play 0.738, disturbance 0.508, isolation 0.410. Typical gap: isolation 0.82 s, disturbance 0.51 s, play 0.43 s.
+
+**Prediction check.** The mean and p were right. Two parts were wrong. Play against disturbance reached 0.701, above my limit of 0.60. And isolation was the hardest situation, not the easiest.
+
+**What failed.**
+
+- Luke scored 0.083, far below guessing. Luke and Zoe have only 2 isolation recordings each that can be used.
+- The cutting-only baseline scored higher than gaps (0.608). It uses no gaps at all. So the way the clips were cut carries the situation, and some of the gap result may come from that too: an editor who cuts at long silences also decides which gaps survive.
+- The interval over dogs is wide.
+
+**Next question.** The two features ignore order. Does the order of the gaps, measured as surprisal, add anything on new dogs?
+
+Ten dogs is a pilot, not proof.
