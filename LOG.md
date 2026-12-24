@@ -27,3 +27,27 @@
 **Prediction (2026-12-24 12:57 PST, before opening any audio).** The gaps are kept. The paper counts 4672 barks and there are 693 clips, about 6.7 barks per clip, so most clips should hold several barks. At least 8 of 10 dogs pass. Disturbance will be the worst situation: few clips, and barks that run together.
 
 **Proved wrong if.** Fewer than 8 dogs pass the rule. The second part is wrong if disturbance does not have the lowest share of clips with a rhythm.
+
+**Test.** `src/round1.py`, run after the prediction was committed. Tables in `results/round1/`.
+
+| Situation | Clips | Clips with one bark | Clips with a rhythm |
+|---|---|---|---|
+| disturbance | 99 | 5 | 91 |
+| isolation | 385 | 233 (61%) | 102 |
+| play | 209 | 17 | 170 |
+
+- By the rule, 10 of 10 dogs pass, so the gaps are kept inside clips.
+- But the cutting is uneven. 61% of isolation clips hold a single bark (Roodie 92 of 105, Luke 68 of 86, Zoe 39 of 45).
+- Raw archive (archive.org/details/dog-barks-raw): all 693 labelled clips are there with the same name and the same size in bytes. The raw version is cut in the same places, so the long silences between clips are gone there too.
+- The authors' bark logs in the raw archive settle the labels. They write "Alert" for the doorbell visits (letter A) and "Contact" for barks they also call "isolation barks" (letter C). So aggression = disturbance and contact = isolation, no longer a guess.
+- The archive also has filtered copies of the clips made for marking barks by hand. They can check the bark counter.
+
+**Prediction check.** First part right: 10 of 10 dogs pass. Second part wrong: isolation is the worst situation, not disturbance.
+
+**What failed.** My rule was too easy. It asked if some clips keep gaps, not if the cutting is fair. Clip length and bark count now give the situation away for a reason that comes from the editor, not the dog. A first version of the recording id also split Zoe's takes because of dates in the file names. It is fixed.
+
+**Decision (safer option).** From round 2, use only gaps inside a clip. Never use clip length, number of clips or number of barks as a feature. Report them only as a warning baseline. Long isolation gaps are missing, so results speak for gaps inside a bout, not for all barking.
+
+**Next question.** With only the gaps inside clips, can a model tell the situation of a dog it has never heard?
+
+Ten dogs is a pilot, not proof.

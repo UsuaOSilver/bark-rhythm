@@ -24,9 +24,13 @@ SITUATION = {"contact": "isolation", "play": "play", "aggression": "disturbance"
 
 
 def recording(file_name):
-    """Clips ending 1a, 1b, 1c share one recording id."""
-    stem = re.sub(r"\.+(aif|wav)$", "", file_name, flags=re.I)
-    return re.sub(r"(?<=\d)[a-z]$", "", stem.strip().lower())
+    """Situation letter and take number: C-1a, C-1b and C-1c all give c1.
+
+    The dog and session parts of the name have typos, so they are not used. Two sessions
+    with the same take number are merged, which is the safe direction.
+    """
+    m = re.search(r"-([ACP])-?(\d+)", file_name, flags=re.I)
+    return m.group(1).lower() + m.group(2)
 
 
 def main(data, out):
