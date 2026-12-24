@@ -1,0 +1,10 @@
+# audio never goes in this repo
+*.aif
+*.aiff
+*.wav
+*.mp3
+*.flac
+*.zip
+data/
+__pycache__/
+.pytest_cache/
