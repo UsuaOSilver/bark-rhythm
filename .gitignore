@@ -4,7 +4,29 @@
 *.wav
 *.mp3
 *.flac
+*.ogg
+*.m4a
+*.mp4
 *.zip
+*.parquet
 data/
+
+# bark times taken from other people's recordings, rebuilt by the scripts
+/*marks.csv
+
+# study notes
+LEARN.md
+
+# Python
 __pycache__/
+*.pyc
 .pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# keys and editor files
+.env
+.DS_Store
+.vscode/
+.idea/

@@ -6,13 +6,20 @@ A pilot with 10 dogs. Ten dogs can suggest an answer, not prove one.
 
 ## Result
 
-Gaps alone beat chance on held-out dogs from the same study (0.51, chance 0.33, 10 dogs). The pattern did not carry over to other dogs from online videos (0.47, chance 0.50). See [LOG.md](LOG.md) for every round, every version and the limits.
+Gaps alone beat chance on held-out dogs from the same study (0.51, chance 0.33, 10 dogs).
+
+Two things weaken that result.
+
+- How the clips were cut predicted the situation even better (0.61), with no gaps used. So part of the 0.51 may come from the editing. With one cut rule for every clip, the score is 0.48, and its interval (0.32 to 0.65) includes chance.
+- The pattern did not carry over to other dogs from online videos (0.47, chance 0.50).
+
+See [LOG.md](LOG.md) for every round, every version and the limits.
 
 ![Scores on dogs the model had not heard](results/figure.png)
 
 ## How it works
 
-One small round at a time: read, learn, guess, change one thing, test, log. Every round is in [LOG.md](LOG.md), with the guess written before the test. The one skill each round needs is in [LEARN.md](LEARN.md).
+One small round at a time: read, guess, change one thing, test, log. Every round is in [LOG.md](LOG.md), with the guess written before the test.
 
 ## Data
 
